@@ -22,10 +22,31 @@ produced two opcode collisions and a parameter-ID split (see
 `include/md7_protocol.h` for both write-ups). Editing the protocol meant
 editing three files in three git repositories and hoping.
 
+## Getting it
+
+Private repository. Clone it **beside** the three firmware projects:
+
+```sh
+cd ~/VS_Workspace
+git clone https://github.com/moriarty486/md7_protocol.git
+```
+
+```
+~/VS_Workspace/
+├── md7_protocol/              this component
+├── lvgl_test/                 Board A
+├── esp_stock_idf_foc/         Board B
+└── ml_synth_sampler_example/  Board C
+```
+
+It is deliberately *not* a submodule of the three firmware repos: they already
+share a filesystem layout on the development machine, and a submodule would
+put a second copy inside each repo — the thing this component exists to
+prevent.
+
 ## How a project consumes it
 
-The component lives in this sibling directory and each project's
-`CMakeLists.txt` points at it **before** `project()`:
+Each project's `CMakeLists.txt` points at it **before** `project()`:
 
 ```cmake
 list(APPEND EXTRA_COMPONENT_DIRS "${CMAKE_CURRENT_LIST_DIR}/../md7_protocol")
