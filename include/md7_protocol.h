@@ -215,6 +215,13 @@
 #define CMD_SHAFT_TELEMETRY     0x8C
 
 /* ── Factory diagnostics (Settings → Diagnostics) ── */
+#define CMD_FW_VERSION          0x8D /* Board A→B and Board A→C: no payload.
+                                      * Reply, same command:
+                                      *   + major(1) + minor(1) + patch(1)
+                                      * Each board reports its own build so the
+                                      * diagnostics page can show all three.
+                                      * Bump FW_VERSION_* in that board's
+                                      * fw_version.h on every release. */
 #define CMD_DIAG_CODEC          0x84 /* Board A→C: no payload — codec register readback
                                       *   Board C→A: + ok(1) + 4×{reg(1),val(1)} */
 #define CMD_DIAG_TONE           0x85 /* Board A→C: + freq_lo(1)+freq_hi(1)+dur_10ms(1) —
