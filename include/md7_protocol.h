@@ -193,6 +193,27 @@
 #define CMD_SET_DUAL_OUT        0x89 /* Board A→C: + enabled(1) — 1 keeps the speaker
                                       *   amp on while headphones are plugged so both
                                       *   outputs play; 0 restores speaker muting */
+/* ── Fast shaft telemetry (Board B → Board A) ──
+ * The Turntable's scratch path cannot wait for the 5 ms CMD_MOTOR_STATUS, so
+ * this frame carries just the two shaft angles and their rates on a 2 ms
+ * cadence.  Two properties matter:
+ *
+ *   ABSOLUTE, not a delta — a dropped or late frame costs one sample instead
+ *   of permanently offsetting the disc→file mapping, because the next frame
+ *   states the true position again.
+ *   RATE from Board B's FOC observer — direction-corrected and already clean,
+ *   so the consumer no longer differences a quantised angle and re-filters it.
+ *
+ *   + mask(1)                        bit0 = M0, bit1 = M1
+ *   + per set bit, in mask order:    angle_cdeg(2 BE)    0..35999, 0.01°
+ *                                    rate_ddeg_s(2 BE)  signed, 0.1°/s
+ *
+ * Both values are in the USER frame (see motor_control_b.cpp), like
+ * CMD_MOTOR_STATUS, so phase-wired variants report identical numbers.
+ * 9 data bytes → 13 on the wire; at 2 ms and 460800 baud that is 14% of the
+ * link on top of the status frame's 6.5%. */
+#define CMD_SHAFT_TELEMETRY     0x8C
+
 /* ── Factory diagnostics (Settings → Diagnostics) ── */
 #define CMD_DIAG_CODEC          0x84 /* Board A→C: no payload — codec register readback
                                       *   Board C→A: + ok(1) + 4×{reg(1),val(1)} */
