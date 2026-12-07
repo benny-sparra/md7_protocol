@@ -120,6 +120,16 @@
                                       * last message; the audio position is
                                       * servoed onto the accumulated angle */
 
+/* Board A→C: + deck(1).  Re-latch the disc→file mapping at the CURRENT frame
+ * without touching the oscillator.
+ *
+ * Needed for background playback: the Turntable keeps streaming while the
+ * user is in another mode, so the stream advances while the platter (and its
+ * angle reports) does not.  Without a re-anchor the position servo would see
+ * the whole background interval as error and yank the stream backwards on the
+ * first report after returning to the page. */
+#define CMD_DJ_REANCHOR        0x8E
+
 /* ── MIDI / USB Out (Board A ⇄ C) ──────────────── */
 #define CMD_MIDI_CC            0x62  /* + cc(1) + value(1) — CC to the hosts    */
 #define CMD_MIDI_CFG           0x7C  /* + flags(1): bit0 BLE, bit1 USB + channel(1) */
