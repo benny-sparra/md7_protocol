@@ -137,6 +137,14 @@
 #define CMD_MIDI_STATUS_REQ    0x7E  /* A→C: request a status frame               */
 #define CMD_MIDI_STATUS        0x7F  /* C→A: + ble(1)+usb(1)+adv(1)+conn(1)+
                                         mounted(1)+ch(1)+notes(2)               */
+/* C→A: + source(1) + msg(1..3).  One MIDI message received from a host:
+ * a channel message (note, CC, program change, bend…), system common or
+ * real-time byte, already parsed and validated on Board C.  source: 0 = USB,
+ * 1 = BLE.  Active Sensing is not forwarded, and SysEx stays on Board C
+ * (it answers Device Inquiry itself).  Board A owns what each one does. */
+#define CMD_MIDI_IN            0x8F
+#define MIDI_IN_SRC_USB        0
+#define MIDI_IN_SRC_BLE        1
 
 #define CMD_USB_HEADSET_REPORT 0x8B  /* Board C→A: len(1)+raw HID report+USB volume(1) */
 #define CMD_VU_STREAM          0x5C  /* Board A→C: + enabled(1) — start/stop the 30 Hz VU feed */
